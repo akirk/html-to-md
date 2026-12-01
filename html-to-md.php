@@ -39,7 +39,8 @@ add_filter( 'html_to_markdown_starting_node_finder', fn ( $prev ) =>
 
 add_action( 'init', function () {
 	$has_markdown_type = 1 === preg_match( '~^text/(?:x-)?markdown(?:[,;]|$)~', $_SERVER['HTTP_ACCEPT'] ?? '' );
-	$has_markdown_query_arg = in_array( $_GET['output_format'] ?? '', array( 'md', 'markdown' ), true );
+	$has_markdown_query_arg = in_array( $_GET['output_format'] ?? '', array( 'md', 'markdown' ), true )
+		|| isset( $_GET['md'] ) || isset( $_GET['markdown'] );
 
 	if ( ! ( $has_markdown_type || $has_markdown_query_arg ) ) {
 		return;
