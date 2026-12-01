@@ -29,7 +29,10 @@ vendor/bin/phpunit tests/
 ### WP Super Cache
 
 Copy `integrations/wp-super-cache.php` to the directory configured by
-`$wp_cache_plugins_dir` to include `Accept` in WP Super Cache's `Vary` header.
+`$wp_cache_plugins_dir`. It adds `Accept` to WP Super Cache's `Vary` header
+and stores Markdown in separate PHP cache entries with their response headers.
+HTML continues to use the normal static cache. Markdown requests use neither
+`DONOTCACHEPAGE` nor `WPSC_SERVE_DISABLED`.
 This integration must load through Super Cache, before regular WordPress plugins,
 so it also applies when Super Cache serves a cached response.
 
@@ -41,7 +44,8 @@ The installed Super Cache version also automatically loads PHP files from
 Clear existing cached pages after installation. If `WPSC_VARY_HEADER` is already
 defined in your configuration, add `Accept` to that value instead. Responses served
 directly by web server rewrite rules also need `Vary: Accept` configured in the
-web server, since they bypass PHP and this integration.
+web server, since they bypass PHP and this integration. The rewrite rules must
+also pass Markdown requests through to PHP instead of serving cached HTML.
 
 ### Known bugs
 
