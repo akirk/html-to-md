@@ -21,6 +21,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/wp-experimental-html-renderer-loader.php';
 require_once __DIR__ . '/wp-html-to-markdown.php';
 
+// Preserve content negotiation when WP Super Cache writes its Vary header.
+if ( ! defined( 'WPSC_VARY_HEADER' ) ) {
+	define( 'WPSC_VARY_HEADER', 'Accept-Encoding, Cookie, Accept' );
+}
+
+add_action( 'send_headers', function () {
+	// HTML and Markdown responses at the same URL both vary by Accept.
+	header( 'Vary: Accept', false );
+} );
+
 add_filter( 'html_to_markdown_starting_node_finder', fn ( $prev ) =>
 	$prev ?? function ( $p ) {
 	while ( $p->next_token() ) {
@@ -53,11 +63,8 @@ add_action( 'init', function () {
 
 	add_filter(
 		'wp_template_enhancement_output_buffer',
-		function ( $output ) use ( $has_markdown_type ) {
+		function ( $output ) {
 			header( 'Content-type: text/markdown; charset=utf-8' );
-			if ( $has_markdown_type ) {
-				header( 'Vary: Accept' );
-			}
 
 			$filename = '';
 			if ( is_singular() ) {
