@@ -21,11 +21,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/wp-experimental-html-renderer-loader.php';
 require_once __DIR__ . '/wp-html-to-markdown.php';
 
-// Preserve content negotiation when WP Super Cache writes its Vary header.
-if ( ! defined( 'WPSC_VARY_HEADER' ) ) {
-	define( 'WPSC_VARY_HEADER', 'Accept-Encoding, Cookie, Accept' );
-}
-
 add_action( 'send_headers', function () {
 	// HTML and Markdown responses at the same URL both vary by Accept.
 	header( 'Vary: Accept', false );

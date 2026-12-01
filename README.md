@@ -26,6 +26,23 @@ vendor/bin/phpunit tests/
 
 ## Status
 
+### WP Super Cache
+
+Copy `integrations/wp-super-cache.php` to the directory configured by
+`$wp_cache_plugins_dir` to include `Accept` in WP Super Cache's `Vary` header.
+This integration must load through Super Cache, before regular WordPress plugins,
+so it also applies when Super Cache serves a cached response.
+
+The installed Super Cache version also automatically loads PHP files from
+`WPCACHEHOME . '../wp-super-cache-plugins/'`. With Super Cache installed under
+`wp-content/plugins/wp-super-cache/`, this resolves to
+`wp-content/plugins/wp-super-cache-plugins/`.
+
+Clear existing cached pages after installation. If `WPSC_VARY_HEADER` is already
+defined in your configuration, add `Accept` to that value instead. Responses served
+directly by web server rewrite rules also need `Vary: Accept` configured in the
+web server, since they bypass PHP and this integration.
+
 ### Known bugs
 
  - In some cases, an image’s `alt` attribute or a link’s title might be duplicated
