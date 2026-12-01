@@ -59,6 +59,16 @@ add_action( 'init', function () {
 				header( 'Vary: Accept' );
 			}
 
+			$filename = '';
+			if ( is_singular() ) {
+				$filename = get_post_field( 'post_name', get_post() );
+			}
+			if ( empty( $filename ) ) {
+				$path     = trim( wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ?? '', '/' );
+				$filename = '' === $path ? 'index' : sanitize_file_name( basename( $path ) );
+			}
+			header( sprintf( 'Content-Disposition: inline; filename="%s.md"', $filename ) );
+
 			$title        = '';
 			$author       = '';
 			$published_on = '';
